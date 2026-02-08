@@ -1,0 +1,18 @@
+[build]
+builder = "nixpacks"
+buildCommand = "pip install --upgrade pip setuptools wheel && pip install -r requirements.txt"
+
+[deploy]
+startCommand = "bash run.sh"
+restartPolicyType = "on_failure"
+restartPolicyMaxRetries = 3
+healthcheckPath = "/health"
+healthcheckTimeout = 300
+
+[[deploy.environmentVariables]]
+name = "PYTHONUNBUFFERED"
+value = "1"
+
+[[deploy.environmentVariables]]
+name = "PIP_NO_CACHE_DIR"
+value = "1"

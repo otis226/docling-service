@@ -1,0 +1,72 @@
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# GitHub
+.github/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Virtual Environments
+venv/
+env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Testing
+tests/
+test/
+.pytest_cache/
+.coverage
+.tox/
+
+# Documentation
+docs/
+*.md
+!README.md
+
+# Models and cache (large files)
+.cache/
+models/
+*.pt
+*.pth
+*.onnx
+*.bin
+artifacts/
+.docling/
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.*
+
+# Temporary files
+*.tmp
+*.temp
+tmp/
+temp/
+
+# Railway
+.railway/

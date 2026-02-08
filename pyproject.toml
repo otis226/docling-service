@@ -1,0 +1,49 @@
+[project]
+name = "docling-service"
+version = "1.0.0"
+description = "Docling Serve deployment for Railway - Document conversion API with OCR support"
+license = {text = "MIT"}
+authors = [
+    {name="Nguyen Huy Thanh Sang", email="nguyenhuythanhsang@gmail.com"},
+]
+readme = "README.md"
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "docling~=2.38",
+    "docling-core>=2.45.0",
+    "docling-serve>=1.12.0",
+    "fastapi[standard]>=0.115.0,<0.129.0",
+    "uvicorn[standard]>=0.29.0,<1.0.0",
+    "pydantic~=2.10",
+    "pydantic-settings~=2.4",
+    "python-multipart>=0.0.14,<0.1.0",
+    "httpx~=0.28",
+    "websockets~=14.0",
+    "gradio>=5.23.2,<6.0.0",
+    "easyocr>=1.7",
+    "torch>=2.7.1",
+    "torchvision>=0.22.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/nguyenhuythanhsang/docling-service"
+Repository = "https://github.com/nguyenhuythanhsang/docling-service"
+Issues = "https://github.com/nguyenhuythanhsang/docling-service/issues"
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = []
