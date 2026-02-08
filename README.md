@@ -9,7 +9,7 @@ Convert PDF, DOCX, PPTX, XLSX, images, and more into structured formats like Mar
 ## ✨ Features
 
 - 📄 **Multi-format document conversion**: PDF, DOCX, PPTX, XLSX, HTML, images (PNG, JPEG, TIFF), and more
-- 🔍 **Advanced OCR support**: Built-in EasyOCR for scanned documents and images
+- 🔍 **Advanced OCR support**: Built-in RapidOCR for scanned documents and images
 - 📊 **Table structure extraction**: Preserve complex table layouts and hierarchies
 - 🖼️ **Image classification**: Automatic detection of charts, diagrams, and figures
 - 📐 **Formula recognition**: Extract mathematical formulas in LaTeX format
@@ -134,7 +134,8 @@ Copy `.env.example` to `.env` and configure:
 | `DOCLING_SERVE_ARTIFACTS_PATH` | `/tmp/docling/models` | Model storage path |
 | `HF_HUB_DOWNLOAD_TIMEOUT` | `300` | HuggingFace download timeout (seconds) |
 | `OMP_NUM_THREADS` | `4` | OpenMP threads for CPU operations |
-| `EASYOCR_LANG` | `en,vi` | OCR languages (comma-separated) |
+| `OCR_ENGINE` | `rapidocr` | OCR engine to use (rapidocr/easyocr/auto) |
+| `RAPIDOCR_LANG` | `en,vi` | OCR languages (comma-separated) |
 | `LOG_LEVEL` | `INFO` | Logging level |
 
 ### Railway-Specific Configuration
@@ -146,10 +147,61 @@ DOCLING_SERVE_ENABLE_UI=1
 DOCLING_SERVE_ARTIFACTS_PATH=/tmp/docling/models
 HF_HUB_DOWNLOAD_TIMEOUT=300
 OMP_NUM_THREADS=4
-EASYOCR_LANG=en,vi
+OCR_ENGINE=rapidocr
+RAPIDOCR_LANG=en,vi
 ```
 
 **Note**: Railway automatically sets `PORT` - don't override it!
+
+## 🔍 OCR Engine Options
+
+Docling Service supports multiple OCR engines. **RapidOCR** is configured by default for optimal Railway performance.
+
+### Comparison
+
+| Feature | RapidOCR ✅ | EasyOCR |
+|---------|----------|---------|
+| **Size** | ~100MB | ~2GB |
+| **Memory** | ~500MB | ~2GB |
+| **Speed** | ⚡ Fast | 🐌 Slower |
+| **Accuracy** | 📊 Good (92-95%) | 📈 Better (95-98%) |
+| **Languages** | 80+ | 80+ |
+| **Railway** | ✅ Recommended | ⚠️ Requires 8GB plan |
+| **Setup** | Simple | Complex dependencies |
+| **Build Time** | 8-10 min | 15+ min |
+
+### When to use RapidOCR (Default)
+
+- ✅ Railway Starter/Developer plans
+- ✅ Cost optimization needed
+- ✅ Fast response time priority
+- ✅ Most document types (good enough)
+- ✅ English, Chinese, Vietnamese, and other major languages
+
+### When to use EasyOCR (Optional)
+
+- ✅ Maximum accuracy required
+- ✅ Complex/degraded documents
+- ✅ Team plan or dedicated server with 8GB+ RAM
+- ✅ Budget allows higher resources
+
+### Switching OCR Engines
+
+To switch to EasyOCR, update `requirements.txt`:
+```bash
+# Replace rapidocr with easyocr
+# rapidocr-onnxruntime>=1.3.0
+# onnxruntime>=1.7.0
+easyocr>=1.7
+```
+
+Then update environment variables:
+```bash
+OCR_ENGINE=easyocr
+EASYOCR_LANG=en,vi
+```
+
+**Note**: Requires Railway Developer plan (8GB RAM) for EasyOCR.
 
 ## 🏗️ Architecture
 
@@ -189,16 +241,16 @@ EASYOCR_LANG=en,vi
 
 | Plan | Memory | Storage | CPU | Cost | Recommendation |
 |------|--------|---------|-----|------|----------------|
-| **Starter** | 512MB-1GB | 1GB | Shared | $5/mo | ❌ Not sufficient |
+| **Starter** | 512MB-1GB | 1GB | Shared | $5/mo | ⚠️ Tight but possible |
 | **Developer** | 8GB | 100GB | 8 vCPU | $20/mo | ✅ **Recommended** |
 | **Team** | Custom | Custom | Custom | $20+/user | ✅ For production |
 
 ### Estimated Resource Usage
 
-- **Memory**: ~4-6GB (base: 1.5GB + EasyOCR: 2GB + models: 2-3GB)
-- **Storage**: ~3-4GB (models + cache)
+- **Memory**: ~2-3GB (base: 1.5GB + RapidOCR: 500MB + models: 1-2GB)
+- **Storage**: ~2GB (models + cache)
 - **CPU**: 2-4 vCPUs recommended
-- **Build Time**: 10-15 minutes (first deployment)
+- **Build Time**: 8-10 minutes (first deployment)
 - **Cold Start**: 2-3 minutes (if service sleeps)
 
 ## 🚨 Important Notes
@@ -226,9 +278,9 @@ Models are downloaded on first startup:
 - Layout detection (~200MB)
 - Table structure (~300MB)  
 - Picture classifier (~50MB)
-- EasyOCR models (~2GB for en+vi)
+- RapidOCR models (~100MB for en+vi)
 
-**Total**: ~2.5GB download time: 5-10 minutes on first run
+**Total**: ~650MB download time: 2-3 minutes on first run
 
 ## 🔧 Troubleshooting
 
@@ -262,8 +314,8 @@ OMP_NUM_THREADS=2
 ### OCR Not Working
 
 ```bash
-# Check EASYOCR_LANG includes target language:
-EASYOCR_LANG=en,vi,ja,ko
+# Check RAPIDOCR_LANG includes target language:
+RAPIDOCR_LANG=en,vi,ja,ko
 
 # Verify model download in logs
 # Models should be in /tmp/docling/models/

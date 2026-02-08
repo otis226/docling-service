@@ -37,7 +37,7 @@ echo "This may take 5-10 minutes on first run."
 echo "=========================================="
 
 # List of models to download
-MODELS_LIST="layout tableformer picture_classifier easyocr"
+MODELS_LIST="layout tableformer picture_classifier rapidocr"
 
 # Download models with timeout
 if command -v docling-tools &> /dev/null; then
